@@ -54,7 +54,7 @@ behaviors {
         tapping-term-ms = <250>;
         bindings = <&kp LGUI>, <&lt_enter 2 ENTER>;
     };
-
+};
     keymap {
         compatible = "zmk,keymap";
 
