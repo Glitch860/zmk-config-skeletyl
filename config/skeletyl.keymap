@@ -38,23 +38,21 @@ behaviors {
             tapping-term-ms = <250>;
             bindings = <&mt RCTRL SEMI>, <&kp APOS>;
         };
-       // Hold = momentary layer, Tap = LGUI. The tiny term lets the tap dance's
-       // own 250ms timer be the only real wait before a hold fires.
-       lt_fast: lt_fast {
-           compatible = "zmk,behavior-hold-tap";
-           #binding-cells = <2>;
-           flavor = "hold-preferred";
-           tapping-term-ms = <10>;
-           bindings = <&mo>, <&kp>;
-       };
+    // Second tap of the dance: quick release = ENTER, held = momentary layer
+    lt_enter: lt_enter {
+        compatible = "zmk,behavior-hold-tap";
+        #binding-cells = <2>;
+        flavor = "balanced";
+        tapping-term-ms = <250>;
+        bindings = <&mo>, <&kp>;
+    };
 
-       // Tap = LGUI, Double tap = ENTER, Hold = layer 2
-       td_gui_enter: tap_dance_gui_enter {
-           compatible = "zmk,behavior-tap-dance";
-           #binding-cells = <0>;
-           tapping-term-ms = <250>;
-           bindings = <&lt_fast 2 LGUI>, <&kp ENTER>;
-       };
+    // Tap = LGUI, Hold = LGUI held, Double tap = ENTER, Tap then hold = layer 2
+    td_gui_enter: tap_dance_gui_enter {
+        compatible = "zmk,behavior-tap-dance";
+        #binding-cells = <0>;
+        tapping-term-ms = <250>;
+        bindings = <&kp LGUI>, <&lt_enter 2 ENTER>;
     };
 
     keymap {
